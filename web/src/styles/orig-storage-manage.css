@@ -1,0 +1,82 @@
+/* ============ 存储管理面板 ============ */
+.sm-total {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--bg-input, #f2f2f5);
+  border: 1px solid var(--border, rgba(0,0,0,.06));
+}
+.sm-total-label { font-size: 13px; color: var(--text-dim, #888); }
+.sm-total-val {
+  font-size: 22px; font-weight: 700; color: var(--accent, #6c5ce7);
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-list { display: flex; flex-direction: column; gap: 10px; }
+
+.sm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-input, #f2f2f5);
+  border: 1px solid var(--border, rgba(0,0,0,.06));
+}
+
+.sm-info { min-width: 0; flex: 1; }
+.sm-name { font-size: 15px; font-weight: 600; color: var(--text, #222); }
+.sm-desc {
+  margin-top: 3px; font-size: 12.5px; line-height: 1.5;
+  color: var(--text-dim, #888);
+}
+.sm-scope {
+  margin-top: 5px; font-size: 11.5px; color: var(--text-faint, #aaa);
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-clear {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px solid var(--border, rgba(0,0,0,.1));
+  border-radius: 9px;
+  background: transparent;
+  color: var(--accent, #6c5ce7);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, opacity .15s;
+}
+.sm-clear:hover { background: var(--accent-soft, rgba(108,92,231,.12)); }
+.sm-clear:disabled { opacity: .55; cursor: default; }
+
+.sm-foot { margin-top: 16px; display: flex; justify-content: flex-end; }
+.sm-clear-all {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--danger, #ff4d6d);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.sm-clear-all:hover { opacity: .9; }
+.sm-clear-all:disabled { opacity: .55; cursor: default; }
+
+.sm-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-faint, #aaa);
+  font-size: 13px;
+}
+
+/* 手机端弹层内的存储面板铺满 */
+#m-storage .m-settings-card { max-width: 560px; }
+#m-storage .sm-row { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.08); }
+#m-storage .sm-total { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.08); }

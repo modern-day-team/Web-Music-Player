@@ -1,0 +1,15 @@
+# 依赖与构建产物
+web/node_modules/
+web/dist/
+
+# Go 构建产物与日志
+server/*.exe
+server/*.exe~
+server/*.log
+
+# 临时文件 / 系统文件
+.dsh-*/
+.dsh-*
+*.tmp
+.DS_Store
+Thumbs.db

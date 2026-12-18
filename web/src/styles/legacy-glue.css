@@ -1,0 +1,5 @@
+/* 挂载点胶水：Vue 挂载点本身不生成盒子，保证 #app{height:100%} 的百分比解析链
+   仍能一路走到 body（原版 #app 是 body 的直接子元素）。 */
+#root {
+  display: contents;
+}
