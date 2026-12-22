@@ -17,22 +17,22 @@
       <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
     </button>
     <button class="icon-btn" id="icon-changelog" title="更新日志" aria-label="更新日志">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 7V3.5L18.5 9H13zM6 12h12v2H6v-2zm0 4h12v2H6v-2z"/></svg>
+      <n-icon :size="20" :component="DocumentText" />
     </button>
     <button class="icon-btn" id="icon-settings" title="外观设置">
-      <svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9 4l-2-.4a7 7 0 00-.6-1.4l1.2-1.7-1.4-1.4-1.7 1.2a7 7 0 00-1.4-.6L14 5h-2l-.4 2a7 7 0 00-1.4.6L8.5 6.4 7.1 7.8l1.2 1.7a7 7 0 00-.6 1.4L5 13v2l2 .4a7 7 0 00.6 1.4L6.4 18.5l1.4 1.4 1.7-1.2a7 7 0 001.4.6L11 21h2l.4-2a7 7 0 001.4-.6l1.7 1.2 1.4-1.4-1.2-1.7a7 7 0 00.6-1.4L21 13z"/></svg>
+      <n-icon :size="20" :component="Settings" />
     </button>
     <button class="icon-btn" id="icon-fullscreen" title="全屏" aria-label="全屏">
-      <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+      <n-icon :size="20" :component="Expand" />
     </button>
     <button class="icon-btn" id="icon-online-music" title="在线音乐">
-      <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
+      <n-icon :size="20" :component="MusicalNotes" />
     </button>
     <button class="icon-btn" id="icon-share" title="分享" aria-label="分享">
-      <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+      <n-icon :size="20" :component="Share" />
     </button>
     <a class="icon-btn icon-link" id="icon-mobile" href="#" title="手机版" @click.prevent="onMobileLink">
-      <svg viewBox="0 0 24 24"><path d="M17 1H7a2 2 0 00-2 2v18a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2zm0 18H7V5h10v14zM12 19a1 1 0 110-2 1 1 0 010 2z"/></svg>
+      <n-icon :size="20" :component="PhonePortrait" />
     </a>
   </div>
 
@@ -75,38 +75,8 @@
       </div>
     </div>
 
-    <div id="controls">
-      <div class="seek-row">
-        <span class="time" id="cur">0:00</span>
-        <input type="range" class="seek" id="seek" min="0" max="100" value="0" step="0.1">
-        <span class="time" id="dur">0:00</span>
-      </div>
-      <!-- 进度条下方的状态提示（如：正在加载本地数据），避免用户以为卡住 -->
-      <div class="load-hint" id="load-hint" aria-live="polite"></div>
-      <div class="btns">
-        <button class="round" id="btn-prev" title="上一首">
-          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-        </button>
-        <button class="round play" id="btn-play" title="播放/暂停">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <button class="round" id="btn-next" title="下一首">
-          <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
-        </button>
-                <button class="round" id="btn-mode" title="列表循环">
-          <svg viewBox="0 0 24 24" id="mode-icon"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
-        </button>
-        <button class="round" id="btn-download" title="下载">
-          <svg viewBox="0 0 24 24"><path d="M12 3v10.6l3.3-3.3 1.4 1.4L12 17.4 7.3 12.7l1.4-1.4L12 13.6V3zM5 19h14v2H5z"/></svg>
-          <svg class="dl-ring" viewBox="0 0 44 44"><circle class="dl-ring-track" cx="22" cy="22" r="20" /><circle class="dl-ring-bar" cx="22" cy="22" r="20" /></svg>
-        </button>
-      </div>
-      <div class="vol-row">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="#9aa3b2"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4z"/></svg>
-        <input type="range" id="vol" min="0" max="100" value="100">
-      </div>
-      <div class="limited-note" id="rate-info"></div>
-    </div>
+    <!-- 播放控制条：Naive UI 控件 + legacy 影子控件（见 src/ui/PlayerBar.vue） -->
+    <player-bar />
 
     <div id="playlist-wrap">
       <div id="playlist-head">
@@ -577,7 +547,10 @@
 
 <script setup lang="ts">
 // 原站行为由 public/assets/js 下的原版脚本接管（路线 3：混合渐进迁移）。
-// 本组件只负责渲染与原版逐字一致的 DOM，并把模板里两个内联事件转发给原版全局函数。
+// 本组件负责渲染与原版一致的 DOM 骨架，并把可独立迁出的区块交给 Naive UI 组件。
+import { NIcon } from 'naive-ui'
+import { DocumentText, Expand, MusicalNotes, PhonePortrait, Settings, Share } from '@vicons/ionicons5'
+import PlayerBar from './ui/PlayerBar.vue'
 function closeAuth() {
   const fn = (window as any).closeAuth;
   if (typeof fn === 'function') fn();

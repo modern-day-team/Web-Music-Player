@@ -1,0 +1,88 @@
+/* ===== Naive UI 接入层胶水样式 =====
+   服务节点 #naive-services 铺满视口并置顶，但默认不拦截点击（legacy 界面仍可正常操作）；
+   只有真正需要交互的容器（message / dialog / notification / 自绘遮罩）才恢复 pointer-events。 */
+#naive-services {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+}
+
+#naive-services .n-message-container,
+#naive-services .n-dialog-container,
+#naive-services .n-notification-container,
+#naive-services .mp-nm-mask,
+#naive-services .mp-mdl-mask {
+  pointer-events: auto;
+}
+
+/* ===== 通用模态框外壳（登录 / 设置 / 在线音乐共用） ===== */
+.mp-mdl-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  animation: mp-mdl-fade 0.18s ease;
+}
+
+@keyframes mp-mdl-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mp-mdl-panel {
+  width: min(var(--mp-mdl-w, 520px), 100%);
+  max-height: min(88vh, 860px);
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-mdl-panel > .n-card {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.mp-mdl-panel > .n-card > .n-card__content {
+  overflow: auto;
+  min-height: 0;
+}
+
+.mp-mdl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mp-mdl-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* legacy toast() 桥接到 Naive UI message 后的自定义内容布局（文本 + 操作按钮） */
+.mp-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(76vw, 560px);
+}
+
+.mp-toast-msg {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
